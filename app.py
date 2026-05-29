@@ -66,7 +66,7 @@ def meijer():
 @cache.cached(timeout=1800)
 def marathon():
     url='https://www.marathonarcorewards.com/ajax_stations_search.html?reason=get-station-info'
-    headers={'User-Agent':'Mozilla/5.0'}
+    headers={'User-Agent':'Firefox/150.0'}
     marathon=httpx.get(url,headers=headers).json()
     result=[]
     for s in marathon:
