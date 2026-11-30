@@ -89,6 +89,19 @@ def costco():
         result.append(f"{penny(p[w].get('regular','0'))},{penny(p[w].get('premium','0'))},{s['address']['latitude']},{s['address']['longitude']},{w}")
     return "\n".join(result)
 
+@app.route("/circlek.csv")
+@cache.cached(timeout=1800)
+def circlek():
+    url='https://api.circlek.com/us/ngrp-store-locator/v1/stations?topLeftLatitude=80&topLeftLongitude=-179&bottomRightLatitude=-80&bottomRightLongitude=179&maxResults=9999'
+    headers={'User-Agent':'Firefox/150.0'}
+    circlek=httpx.get(url,headers=headers).json()
+    result=[]
+    for s in circlek:
+        if s['fuelPrices']==[]:continue
+        p={g['code']:penny(g['price']) for g in s['fuelPrices']}
+        result.append(f"{p.get('UNL',0)},{p.get('ULP',0)},{s['latitude']},{s['longitude']},{s['id']}")
+    return "\n".join(result)
+
 @app.route("/seveneleven.csv")
 @cache.cached(timeout=1800)
 def seven():
